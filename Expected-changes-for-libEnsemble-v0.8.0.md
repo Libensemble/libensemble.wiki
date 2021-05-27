@@ -24,6 +24,10 @@ an integer count to better support multiple evaluations of the same point.
 Manager poll may be moved to a help function from executor.
 
 
+### Possible? gen_specs['in']
+
+For persistent gens, this could hold what we send each message to the gen, rather than having to hard-code in the allocation function.
+
 ### Minor API changes
 
 Ref: [#529](https://github.com/Libensemble/libensemble/issues/529)
