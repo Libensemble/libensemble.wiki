@@ -4,7 +4,7 @@ A major update will be to resource management and scheduling in order to support
 
 ### Resources to be separated from Executor.
 
-Resource management will happen separately from the Executor and thus will be configured by libE_specs options instead of Executor arguments. The executor will still have access to resource information, but the user can also access resource information independently.
+Resource management will happen separately from the Executor and thus will be configured by `libE_specs` options instead of Executor arguments. The executor will still have access to resource information, but the user can also access resource information independently.
 
 ### sim_max/final send and return to persistent gen (to fill in)
 
@@ -29,17 +29,17 @@ Manager poll may be moved to a help function from executor.
 Ref: [#529](https://github.com/Libensemble/libensemble/issues/529)
 
 Function: 
-- Executor.register_calc() -> Executor.register_app()
+- `Executor.register_calc()` -> `Executor.register_app()`
 
 executor.submit() Arguments:
-- ranks_per_node -> procs_per_node
-- wait_on_run - wait_on_start (possible add a wait_on_finish)
+- `ranks_per_node` -> `procs_per_node`
+- `wait_on_run` - `wait_on_start` (possible add a `wait_on_finish`)
 
 Also plan to deprecate and remove:
-- 'sim' and 'gen' options to executor set up. Use app_name instead.
+- `sim` and `gen` options to executor set up. Use `app_name` instead.
 
 In tools/gen_support:
 
-- get_mgr_worker_msg to recv_mgr_worker_msg(comm) 
+- `get_mgr_worker_msg` to `recv_mgr_worker_msg`
     for consistency with send_mgr_worker_msg and sendrecv_mgr_worker_msg
 
