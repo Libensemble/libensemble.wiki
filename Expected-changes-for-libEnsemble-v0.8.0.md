@@ -8,7 +8,7 @@ Resource management will happen separately from the Executor and thus will be co
 
 ### Final return to persistent gen 
 The final exit can include sending evaluated points to a persistent worker (e.g., to perform some final update before exiting) 
-so a final status can be sent to the manager. Set 'final_fields' in gen_specs['user']. 
+so a final status can be sent to the manager. Set `'final_fields'` in `gen_specs['user']`. 
 
 ### The allocation function will be called until `sim_max` evaluations have `returned`. 
 Previously, it was not called after sim_max evals have been `given`. 
