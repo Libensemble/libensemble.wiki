@@ -1,16 +1,18 @@
-The following is a moving summary of expected, potentially breaking, changes for libEnsemble v0.8. It is subject to change.
+The following is a summary of potentially breaking changes planned for libEnsemble v0.8. It is subject to change.
 
-A major update will be to resource management and scheduling in order to support variable size resource assignment to workers. This will require some changes to allocation functions (at least to use this feature). There is also an effort to remove duplicated code in allocation functions.
+A major update will be to resource management and scheduling in order to support variable size resource assignment to workers. This may require some changes to allocation functions (at least to use this feature). There is also an effort to remove duplicated code in allocation functions.
 
 ### Resources to be separated from Executor.
 
 Resource management will happen separately from the Executor and thus will be configured by `libE_specs` options instead of Executor arguments. The executor will still have access to resource information, but the user can also access resource information independently.
 
-### sim_max/final send and return to persistent gen (to fill in)
+### Final return to persistent gen 
+The final exit can include sending evaluated points to a persistent worker (e.g., to perform some final update before exiting) 
+so a final status can be sent to the manager. Set 'final_fields' in gen_specs['user']. 
 
-Enhancement to enable sending final evaluated points to the generator, to update its model and
-send back this information to the manager.
-
+### The allocation function will be called until `sim_max` evaluations have `returned`. 
+Previously, it was not called after sim_max evals have been `given`. 
+If `sim_max` is set as an exit criteria, then only `sim_max` evals will be `given`. 
 
 ### H fields renaming and boolean to int (to fill in)
 
