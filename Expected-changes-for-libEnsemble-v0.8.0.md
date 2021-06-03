@@ -1,14 +1,18 @@
 The following is a summary of potentially breaking changes planned for libEnsemble v0.8. It is subject to change.
 
-A major update will be to resource management and scheduling in order to support variable size resource assignment to workers. This may require some changes to allocation functions (at least to use this feature). There is also an effort to remove duplicated code in allocation functions.
+A major update will be to resource management and scheduling in order to support variable size resource assignment to workers. This may require some changes to allocation functions (at least to use this feature). There is also an effort to remove duplicated code in the example allocation functions by making more use of helper functions.
 
 ### Resources to be separated from Executor.
 
 Resource management will happen separately from the Executor and thus will be configured by `libE_specs` options instead of Executor arguments. The executor will still have access to resource information, but the user can also access resource information independently.
 
+Example _MPIExecutor_ constructor arguments that will become _libE_specs_: `central_mode`, `zero_resource_workers`, `auto_resources`, `allow_oversubscribe`
+
+Argument `central_mode` may be changed (perhaps to `dedicated_mode`) as this dedicates nodes to libEnsemble.
+
 ### Final return to persistent gen 
 The final exit can include sending evaluated points to a persistent worker (e.g., to perform some final update before exiting) 
-so a final status can be sent to the manager. Set `'final_fields'` in `gen_specs['user']`. 
+so a final status can be sent to the manager. Set `'final_fields'` in _libE_specs_. 
 
 ### The allocation function will be called until `sim_max` evaluations have `returned`. 
 Previously, it was not called after sim_max evals have been `given`. 
