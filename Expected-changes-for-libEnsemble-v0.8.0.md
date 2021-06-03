@@ -1,4 +1,4 @@
-The following is a summary of potentially breaking changes planned for libEnsemble v0.8. It is subject to change.
+The following is a summary of potentially breaking changes planned for libEnsemble v0.8. **It is subject to change.**
 
 A major update will be to resource management and scheduling in order to support variable size resource assignment to workers. This may require some changes to allocation functions (at least to use this feature). There is also an effort to remove duplicated code in the example allocation functions by making more use of helper functions.
 
