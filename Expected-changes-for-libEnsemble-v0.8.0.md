@@ -49,5 +49,5 @@ Also plan to deprecate and remove:
 In tools/gen_support:
 
 - `get_mgr_worker_msg` to `recv_mgr_worker_msg`
-    for consistency with send_mgr_worker_msg and sendrecv_mgr_worker_msg
+    for consistency with _send_mgr_worker_msg_ and _sendrecv_mgr_worker_msg_
 
