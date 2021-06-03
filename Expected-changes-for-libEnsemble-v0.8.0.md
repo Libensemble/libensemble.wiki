@@ -28,7 +28,9 @@ Manager poll may be moved to a help function from executor.
 
 ### Possible? gen_specs['in']
 
-For persistent gens, this could hold what we send each message to the gen, rather than having to hard-code in the allocation function.
+Ref: [#626](https://github.com/Libensemble/libensemble/issues/626)
+
+For persistent gens, this could hold what is to be sent with each message to the gen, rather than having to hard-code in the allocation function. There could also be alternatives E.g. `init_in` or `persis_in`.
 
 ### Minor API changes
 
