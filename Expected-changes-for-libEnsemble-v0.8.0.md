@@ -55,3 +55,8 @@ In tools/gen_support:
 - `get_mgr_worker_msg` to `recv_mgr_worker_msg`
     for consistency with _send_mgr_worker_msg_ and _sendrecv_mgr_worker_msg_
 
+Imports:
+
+- `liBE_logger` to become `logger`. E.g.
+   libensemble import logger
+
