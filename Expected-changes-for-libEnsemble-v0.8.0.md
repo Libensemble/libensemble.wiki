@@ -28,6 +28,7 @@ an integer count to better support multiple evaluations of the same point.
 
 ### Possible? Manager poll
 Manager poll may be moved to a help function from executor.
+Strings returned to be reconsidered.
 
 
 ### Possible? gen_specs['in']
