@@ -26,9 +26,9 @@ This attribute currently holds a boolean value, but may become
 an integer count to better support multiple evaluations of the same point.
 
 
-### Possible? Manager poll
+### Possible? Manager_poll
 Manager poll may be moved to a help function from executor.
-Strings returned to be reconsidered.
+Strings placed in self.manager_signal to be reconsidered - may be replaced by IDs from `message_numbers.py`.
 
 
 ### Possible? gen_specs['in']
