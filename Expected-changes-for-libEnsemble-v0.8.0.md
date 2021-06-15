@@ -61,3 +61,9 @@ Imports:
 - `liBE_logger` to become `logger`. E.g.
    libensemble import logger
 
+### User function support modules
+
+- `gen_support` might be generalized to sim and gens and renamed or perhaps wrap and user function support module
+- `alloc_support` may work better as a class, which can keep a cache or resources etc for the user.
+
+
