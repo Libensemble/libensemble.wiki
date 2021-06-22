@@ -1,4 +1,4 @@
-Terminology:
+Terminology/structure questions:
 
 1. gen_support becomes?
  - user_function_support
@@ -11,7 +11,11 @@ gen_specs['in']
 gen_specs['init_in']
 gen_specs['persis_in']
 
-Do we have 'init_in' and 'persis_in' and drop 'in' 
+Do we have 'init_in' and 'persis_in' and drop 'in'  (leaning towards)
 Or 'in' as regular input - but if 'init_in' is specified then use it.
+
+
+3. Should utils become internal_utils.
+
 
 
