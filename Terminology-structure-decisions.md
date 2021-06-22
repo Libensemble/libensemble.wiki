@@ -1,0 +1,17 @@
+Terminology:
+
+1. gen_support becomes?
+ - user_function_support
+ - or persistent_worker_support
+ - gen_support and sim_support which inherit from common code module.
+
+
+2.
+gen_specs['in']
+gen_specs['init_in']
+gen_specs['persis_in']
+
+Do we have 'init_in' and 'persis_in' and drop 'in' 
+Or 'in' as regular input - but if 'init_in' is specified then use it.
+
+
