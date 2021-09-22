@@ -10,9 +10,22 @@ Resource management will happen separately from the Executor and thus will be co
 
 The _MPIExecutor_ constructor arguments that will become _libE_specs_ options are: `central_mode`, `zero_resource_workers`, `auto_resources`, and `allow_oversubscribe`. Also the `custom_info` dictionary argument to MPIExecutor will be split. The sub-options `mpi_runner`,`runner_name` and `subgroup_launch` will stay put. The other options that specify resource information will move to the _libE_specs_ option `resource_info`
 
-The name changes are as follows:
+The name changes are as follows::
 
-Argument `central_mode` may be changed (perhaps to `dedicated_mode`) as this dedicates nodes to libEnsemble.
+| MPIExecutor option | New libE_specs option | Flip True/False | Comments |
+| ------------------ | --------------------- | --------------- | -------- |
+| central_mode       | dedicated_mode  | No | libEnsmble nodes are not used for task resources |
+| auto_resources     | disable_resource_manager | Yes | Default is still to have resource management |
+| allow_oversubscribe | enforce_worker_core_bounds | Yes | Default is still to allow workers to oversubscribe on node |
+| custom_info | resource_info | No | Some sub-options moved as detailed above|
+
+### User function support modules to become classes
+
+Starting with the allocation function support class.
+
+### libE_info to be passed to allocation functions
+
+As with sim and gen functions. It is likely that libE_info will be passed to allocation functions.
 
 ### Final return to persistent gen 
 The final exit can include sending evaluated points to a persistent worker (e.g., to perform some final update before exiting) 
