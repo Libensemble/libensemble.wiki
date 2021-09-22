@@ -6,9 +6,11 @@ A major update will be to resource management and scheduling in order to support
 
 ### Resources to be separated from Executor.
 
-Resource management will happen separately from the Executor and thus will be configured by `libE_specs` options instead of Executor arguments. The executor will still have access to resource information, but the user can also access resource information independently.
+Resource management will happen separately from the Executor and thus will be configured by `libE_specs` options instead of Executor arguments (and some will have a different name). The executor will still have access to resource information, but the user can also access resource information independently.
 
-Example _MPIExecutor_ constructor arguments that will become _libE_specs_: `central_mode`, `zero_resource_workers`, `auto_resources`, `allow_oversubscribe`
+The _MPIExecutor_ constructor arguments that will become _libE_specs_ options are: `central_mode`, `zero_resource_workers`, `auto_resources`, and `allow_oversubscribe`. Also the `custom_info` dictionary argument to MPIExecutor will be split. The sub-options `mpi_runner`,`runner_name` and `subgroup_launch` will stay put. The other options that specify resource information will move to the _libE_specs_ option `resource_info`
+
+The name changes are as follows:
 
 Argument `central_mode` may be changed (perhaps to `dedicated_mode`) as this dedicates nodes to libEnsemble.
 
