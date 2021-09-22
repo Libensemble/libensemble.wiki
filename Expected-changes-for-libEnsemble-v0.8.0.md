@@ -19,9 +19,11 @@ The name changes are as follows::
 | allow_oversubscribe | enforce_worker_core_bounds | Yes | Default is still to allow workers to oversubscribe on node |
 | custom_info | resource_info | No | Some sub-options moved as detailed above|
 
-### User function support modules to become classes
+### User function support modules to use a class.
 
 Starting with the allocation function support class.
+
+This enables some temporary information to be re-used while running the allocation function, helping simplicity and performance. In particular, this helps with keeping a cache of assigned resources during the function call (as the actual resource assignment is only updated when the manager gives out work to workers).
 
 ### libE_info to be passed to allocation functions
 
