@@ -49,7 +49,7 @@ This class can be used for persistent sim and gen functions to communicate with 
 
 ### libE_info to be passed to allocation functions
 
-As with sim and gen functions, the argument `libE_info` will be passed to allocation functions. In this case it contains some useful libEnsemble metrics. These include the boolean `sim_work_given`, which returns True if `sim_max` was set as an exit criterea, and this many simulations have been issued. In most cases, the allocation function will just return after this, but the user could choose to do something different, such as cancel points or keep returning to the generator. 
+As with sim and gen functions, the argument `libE_info` will be passed to allocation functions. In this case it contains some useful libEnsemble metrics. These include the boolean `sim_work_given`, which returns True if `sim_max` was set as an exit criterea, and this many simulations have been issued. In most cases, the allocation function will just return after this, but the user could choose to do something different, such as cancel points or keep returning completed points to the generator. 
 
 Also note that generally options that are intended for allocation functions in the examples will be `alloc_specs['user']` options rather than `gen_specs['user']` options, including the option `give_all_with_same_priority` However, gen_specs is still passed to allocation functions.
 
@@ -99,7 +99,5 @@ existing allocation functions.
 ### Possible? Manager_poll
 Manager poll may be moved to a help function from executor.
 Strings placed in self.manager_signal to be reconsidered - may be replaced by IDs from `message_numbers.py`.
-
-
 
 
