@@ -21,13 +21,21 @@ The name changes are as follows::
 
 ### User function support modules to use a class.
 
-Starting with the allocation function support class.
+The allocation functions use the class AllocSupport, while the gen_support module is replaced with persistent_support, which contains the class PersistentSupport.
 
-This enables some temporary information to be re-used while running the allocation function, helping simplicity and performance. In particular, this helps with keeping a cache of assigned resources during the function call (as the actual resource assignment is only updated when the manager gives out work to workers).
+#### Allocation function support class
+
+This enables some temporary information to be re-used while running the allocation function, helping simplicity and performance. In particular, this helps with keeping a cache of assigned resources during the function call (as the actual resource assignment is only updated when the manager gives out work to workers). Example usage: [start_only_persistent.py](https://github.com/Libensemble/libensemble/blob/develop/libensemble/alloc_funcs/start_only_persistent.py)
+
+#### Persistent support class
+
+This class can be used for persistent sim and gen functions to communicate with the manager. It includes the functions `send()`, `recv()`, and `send_recv()`, replacing the old functions _send_mgr_worker_msg_, _get_mgr_worker_msg_ and _sendrecv_mgr_worker_msg_. Example usage: [persistent_uniform_sampling.py](/https://github.com/Libensemble/libensemble/blob/develop/libensemble/gen_funcs/persistent_uniform_sampling.py)  
 
 ### libE_info to be passed to allocation functions
 
-As with sim and gen functions. It is likely that libE_info will be passed to allocation functions.
+As with sim and gen functions, the argument `libE_info` will be passed to allocation functions. In this case it contains some useful libEnsemble metrics. These include the boolean `sim_work_given`, which returns True if `sim_max` was set as an exit criterea, and this many simulations have been issued. In most cases, the allocation function will just return after this, but the user could choose to do something different, such as cancel points or keep returning to the generator. 
+
+Also note that generally options that are intended for allocation functions in the examples will be `alloc_specs['user']` options rather than `gen_specs['user']` options, including the option `give_all_with_same_priority` However, gen_specs is still passed to allocation functions.
 
 ### Final return to persistent gen 
 The final exit can include sending evaluated points to a persistent worker (e.g., to perform some final update before exiting) 
@@ -72,19 +80,9 @@ executor.submit() Arguments:
 Also plan to deprecate and remove:
 - `sim` and `gen` options to executor set up. Use `app_name` instead.
 
-In tools/gen_support:
-
-- `get_mgr_worker_msg` to `recv_mgr_worker_msg`
-    for consistency with _send_mgr_worker_msg_ and _sendrecv_mgr_worker_msg_
-
 Imports:
 
 - `liBE_logger` to become `logger`. E.g.
    libensemble import logger
 
-### User function support modules
-
-- `gen_support` might be generalized to sim and gens and renamed or perhaps wrap and user function support module
-- `alloc_support` may work better as a class, which can keep a cache or resources etc for the user.
-- Generally options that are intended for allocation functions in the examples will be alloc_specs options and not gen_specs options. 
 
