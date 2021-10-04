@@ -19,6 +19,22 @@ The name changes are as follows::
 | allow_oversubscribe | enforce_worker_core_bounds | Yes | Default is still to allow workers to oversubscribe on node |
 | custom_info | resource_info | No | Some sub-options moved as detailed above|
 
+
+### Use of 'persis_in' field in gen_specs and sim_specs
+
+In addition to `'in'`, `'out'`, and `'user'`, there is now a `'persis_in'` field to `gen_specs` and `sim_specs`.
+This determines what H fields should be given back to the persistent generator while it is running (while `'in'`
+is the fields given to the persistent generator when it is first called). This was previously hard-coded
+in some of the persistent allocation functions. 
+
+For example, the allocation function _start_only_persistent_, previously used `sim_specs['in'] + [n[0] for n in sim_specs['out']] + [('sim_id')]`. 
+
+For generators, the `'in'` field may be empty or only used if passing previous points (from an H0) that you want to give when starting up a persistent generator. In some cases you might be able to give different (perhaps fewer) fields in `persis_in'`, you may not need to give `x` for example, as the generator already has it.
+
+Both of these simply tell the allocation function what to pass, so it would be possible to still have defaults in the allocation function. However, the example functions have removed defaults, to help transparency to the user.
+
+Ref: [#626](https://github.com/Libensemble/libensemble/issues/626)
+
 ### User function support modules to use a class.
 
 The allocation functions use the class AllocSupport, while the gen_support module is replaced with persistent_support, which contains the class PersistentSupport.
@@ -38,6 +54,7 @@ As with sim and gen functions, the argument `libE_info` will be passed to alloca
 Also note that generally options that are intended for allocation functions in the examples will be `alloc_specs['user']` options rather than `gen_specs['user']` options, including the option `give_all_with_same_priority` However, gen_specs is still passed to allocation functions.
 
 ### Final return to persistent gen 
+
 The final exit can include sending evaluated points to a persistent worker (e.g., to perform some final update before exiting) 
 so a final status can be sent to the manager. Set `'final_fields'` in _libE_specs_. 
 
@@ -59,12 +76,6 @@ an integer count to better support multiple evaluations of the same point.
 Manager poll may be moved to a help function from executor.
 Strings placed in self.manager_signal to be reconsidered - may be replaced by IDs from `message_numbers.py`.
 
-
-### Possible? gen_specs['in']
-
-Ref: [#626](https://github.com/Libensemble/libensemble/issues/626)
-
-For persistent gens, this could hold what is to be sent with each message to the gen, rather than having to hard-code in the allocation function. There could also be alternatives E.g. `init_in` or `persis_in`.
 
 ### Minor API changes
 
