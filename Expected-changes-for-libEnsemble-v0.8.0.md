@@ -62,21 +62,6 @@ so a final status can be sent to the manager. Set `'final_fields'` in _libE_spec
 Previously, it was not called after sim_max evals have been `given`. 
 If `sim_max` is set as an exit criteria, then only `sim_max` evals will be `given`. 
 
-### H fields renaming and boolean to int (to fill in)
-
-_Update: This will probably not be implemented for v0.8_
-
-Includes name changes: e.g `given` could become `given_to_sim`
-
-This attribute currently holds a boolean value, but may become
-an integer count to better support multiple evaluations of the same point.
-
-
-### Possible? Manager_poll
-Manager poll may be moved to a help function from executor.
-Strings placed in self.manager_signal to be reconsidered - may be replaced by IDs from `message_numbers.py`.
-
-
 ### Minor API changes
 
 Ref: [#529](https://github.com/Libensemble/libensemble/issues/529)
@@ -95,5 +80,26 @@ Imports:
 
 - `liBE_logger` to become `logger`. E.g.
    libensemble import logger
+
+
+## Not to be implemented in v0.8
+
+### H fields renaming and boolean to int (to fill in)
+
+_Update: This will probably not be implemented for v0.8_
+
+Includes name changes: e.g `given` could become `given_to_sim`
+
+This attribute currently holds a boolean value, but may become
+an integer count to better support multiple evaluations of the same point.
+It may be possible for this to be backward compatible with
+existing allocation functions.
+
+
+### Possible? Manager_poll
+Manager poll may be moved to a help function from executor.
+Strings placed in self.manager_signal to be reconsidered - may be replaced by IDs from `message_numbers.py`.
+
+
 
 
