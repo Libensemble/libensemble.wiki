@@ -47,6 +47,17 @@ This enables some temporary information to be re-used while running the allocati
 
 This class can be used for persistent sim and gen functions to communicate with the manager. It includes the functions `send()`, `recv()`, and `send_recv()`, replacing the old functions _send_mgr_worker_msg_, _get_mgr_worker_msg_ and _sendrecv_mgr_worker_msg_. Example usage: [persistent_uniform_sampling.py](/https://github.com/Libensemble/libensemble/blob/develop/libensemble/gen_funcs/persistent_uniform_sampling.py)  
 
+
+### The allocation function will be called until `sim_max` evaluations have `returned`.
+ 
+Previously,when `sim_max` was set as an exit criteria, the allocation function was only
+called until _sim_max_ points had been `given` to sims. At which point, the main loop exited
+and waited for the results to return. Instead, the allocation function now continues to be called
+until `sim_max` points have returned. However, as detailed below, the user can determine
+what happens in the allocation function after `sim_max` points are given out. Most supplied
+allocation functions default to returning without packing up any work.
+
+
 ### libE_info to be passed to allocation functions
 
 As with sim and gen functions, the argument `libE_info` will be passed to allocation functions. In this case it contains some useful libEnsemble metrics. These include the boolean `sim_work_given`, which returns True if `sim_max` was set as an exit criterea, and this many simulations have been issued. In most cases, the allocation function will just return after this, but the user could choose to do something different, such as cancel points or keep returning completed points to the generator. 
@@ -57,10 +68,6 @@ Also note that generally options that are intended for allocation functions in t
 
 The final exit can include sending evaluated points to a persistent worker (e.g., to perform some final update before exiting) 
 so a final status can be sent to the manager. Set `'final_fields'` in _libE_specs_. 
-
-### The allocation function will be called until `sim_max` evaluations have `returned`. 
-Previously, it was not called after sim_max evals have been `given`. 
-If `sim_max` is set as an exit criteria, then only `sim_max` evals will be `given`. 
 
 ### Minor API changes
 
