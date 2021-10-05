@@ -80,6 +80,9 @@ executor.submit() Arguments:
 - `ranks_per_node` -> `procs_per_node`
 - `wait_on_run` - `wait_on_start` (possible add a `wait_on_finish`)
 
+- libE_specs option use_persis_return is replaced by two options: use_persis_return_sim and use_persis_return_gen 
+  As you may want to use only the return from a sim or a gen.
+
 Also plan to deprecate and remove:
 - `sim` and `gen` options to executor set up. Use `app_name` instead.
 
