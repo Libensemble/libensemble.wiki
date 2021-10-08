@@ -4,7 +4,7 @@ The following is a summary of breaking changes for libEnsemble v0.8.
 
 These should be minor changes for most users.
 
-Version 0.8.0 sees a major enhancement of resource management in order to support variable size resource assignment to workers. User functions have improved support classes and there has been an effort to remove duplicated code in the example allocation functions.
+Version 0.8.0 sees a major enhancement of resource management in order to support [variable size resource assignment to workers](https://libensemble.readthedocs.io/en/develop/resource_manager/overview.html). User functions have improved support classes and there has been an effort to remove duplicated code in the example allocation functions.
 
 ### Resources to be separated from Executor.
 
