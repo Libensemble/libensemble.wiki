@@ -63,7 +63,7 @@ allocation functions default to returning without packing up any work.
 
 ### `libE_info` to be passed to allocation functions
 
-As with sim and gen functions, the argument `libE_info` will be passed to allocation functions. In this case it contains some useful libEnsemble metrics. These include the boolean `sim_max_given`, which returns True if `sim_max` was set as an exit criteria, and this many simulations have been issued. In most supplied examples, the allocation function will just return once `sim_max_given` is True, but the user could choose to do something different, such as cancel points or keep returning completed points to the generator. 
+As with sim and gen functions, the argument `libE_info` will be passed to allocation functions. In this case it contains some useful libEnsemble metrics. These include the boolean `sim_max_given`, which returns True if `sim_max` was set as an exit criteria, and this many simulations have been issued. In most supplied examples, the allocation function will just return once `sim_max_given` is True, but the user could choose to do something different, such as cancel points or keep returning completed points to the generator. For more details the [allocation function guide](https://libensemble.readthedocs.io/en/develop/function_guides/allocator.html).
 
 Also note that generally options that are intended for allocation functions in the examples will be `alloc_specs['user']` options rather than `gen_specs['user']` options, including the option `give_all_with_same_priority` However, gen_specs is still passed to allocation functions.
 
