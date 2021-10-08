@@ -67,6 +67,10 @@ As with sim and gen functions, the argument `libE_info` will be passed to alloca
 
 Also note that generally options that are intended for allocation functions in the examples will be `alloc_specs['user']` options rather than `gen_specs['user']` options, including the option `give_all_with_same_priority` However, gen_specs is still passed to allocation functions.
 
+### History array changes
+
+`'given_back'` is now a protected libEnsemble field in the history array (`H`). This field was previously used as a user field in some examples.
+
 ### Final return to persistent gen 
 
 The final exit can include sending evaluated points to a persistent worker (e.g., to perform some final update before exiting) 
