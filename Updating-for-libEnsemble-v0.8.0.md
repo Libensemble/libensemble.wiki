@@ -1,12 +1,14 @@
 ## libEnsemble v0.8 API changes
 
-The following is a summary of potentially breaking changes planned for libEnsemble v0.8. **It is subject to change.**
+The following is a summary of breaking changes for libEnsemble v0.8. 
 
-A major update will be to resource management and scheduling in order to support variable size resource assignment to workers. This may require some changes to allocation functions (at least to use this feature). There is also an effort to remove duplicated code in the example allocation functions by making more use of helper functions.
+These should be minor changes for most users.
+
+Version 0.8.0 sees a major enhancement of resource management in order to support variable size resource assignment to workers. User functions have improved support classes and there has been an effort to remove duplicated code in the example allocation functions.
 
 ### Resources to be separated from Executor.
 
-Resource management will happen separately from the Executor and thus will be configured by `libE_specs` options instead of Executor arguments (and some will have a different name). The executor will still have access to resource information, but the user can also access resource information independently.
+Resource management happens independently of the Executor and thus will be configured by `libE_specs` options instead of Executor arguments. Also, a few option names have changed (see below). The executor will still have access to resource information, but the user can also access resource information independently.
 
 The _MPIExecutor_ constructor arguments that will become _libE_specs_ options are: `central_mode`, `zero_resource_workers`, `auto_resources`, and `allow_oversubscribe`. Also the `custom_info` dictionary argument to MPIExecutor will be split. The sub-options `mpi_runner`,`runner_name` and `subgroup_launch` will stay put. The other options that specify resource information will move to the _libE_specs_ option `resource_info`
 
