@@ -25,13 +25,13 @@ The name changes are as follows::
 ### Use of 'persis_in' field in gen_specs and sim_specs
 
 In addition to `'in'`, `'out'`, and `'user'`, there is now a `'persis_in'` field to `gen_specs` and `sim_specs`.
-This determines what H fields should be given back to the persistent generator while it is running (while `'in'`
+This determines which history (**H**) fields should be given back to the persistent generator while it is running (while `'in'`
 is the fields given to the persistent generator when it is first called). This was previously hard-coded
 in some of the persistent allocation functions. 
 
 For example, the allocation function _start_only_persistent_, previously used `sim_specs['in'] + [n[0] for n in sim_specs['out']] + [('sim_id')]`. 
 
-For generators, the `'in'` field may be empty or only used if passing previous points (from an H0) that you want to give when starting up a persistent generator. In some cases you might be able to give different (perhaps fewer) fields in `persis_in'`, you may not need to give `x` for example, as the generator already has it.
+For generators, the `'in'` field may be empty or only used if passing previous points (from an H0) that you want to give when starting up a persistent generator. In some cases you might be able to give different (perhaps fewer) fields in `persis_in'`, you may not need to give `x` for example, as the persistent generator already has it.
 
 Both of these simply tell the allocation function what to pass, so it would be possible to still have defaults in the allocation function. However, the example functions have removed defaults, to help transparency to the user.
 
@@ -39,7 +39,7 @@ Ref: [#626](https://github.com/Libensemble/libensemble/issues/626)
 
 ### User function support modules to use a class.
 
-The allocation functions use the class AllocSupport, while the gen_support module is replaced with persistent_support, which contains the class PersistentSupport.
+The allocation functions use the class AllocSupport, while the _gen_support_ module is replaced with _persistent_support_, which contains the class _PersistentSupport_.
 
 #### Allocation function support class
 
@@ -52,7 +52,9 @@ This class can be used for persistent sim and gen functions to communicate with 
 
 ### The allocation function will be called until `sim_max` evaluations have `returned`.
  
-Previously,when `sim_max` was set as an exit criteria, the allocation function was only
+Note: This will not require script changes for most users.
+
+Previously, when `sim_max` was set as an exit criteria, the allocation function was only
 called until _sim_max_ points had been `given` to sims. At which point, the main loop exited
 and waited for the results to return. Instead, the allocation function now continues to be called
 until `sim_max` points have returned. However, as detailed below, the user can determine
@@ -60,7 +62,7 @@ what happens in the allocation function after `sim_max` points are given out. Mo
 allocation functions default to returning without packing up any work.
 
 
-### libE_info to be passed to allocation functions
+### `libE_info` to be passed to allocation functions
 
 As with sim and gen functions, the argument `libE_info` will be passed to allocation functions. In this case it contains some useful libEnsemble metrics. These include the boolean `sim_max_given`, which returns True if `sim_max` was set as an exit criteria, and this many simulations have been issued. In most supplied examples, the allocation function will just return once `sim_max_given` is True, but the user could choose to do something different, such as cancel points or keep returning completed points to the generator. 
 
@@ -82,7 +84,7 @@ executor.submit() Arguments:
 - `ranks_per_node` -> `procs_per_node`
 - `wait_on_run` - `wait_on_start` (possible add a `wait_on_finish`)
 
-- libE_specs option use_persis_return is replaced by two options: use_persis_return_sim and use_persis_return_gen 
+- libE_specs option `use_persis_return` is replaced by two options: `use_persis_return_sim` and `use_persis_return_gen` 
   As you may want to use only the return from a sim or a gen.
 
 Also plan to deprecate and remove:
