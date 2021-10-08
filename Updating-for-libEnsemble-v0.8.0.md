@@ -46,7 +46,7 @@ This enables some temporary information to be re-used while running the allocati
 
 #### Persistent support class
 
-This class can be used for persistent sim and gen functions to communicate with the manager. It includes the functions `send()`, `recv()`, and `send_recv()`, replacing the old functions _send_mgr_worker_msg_, _get_mgr_worker_msg_ and _sendrecv_mgr_worker_msg_. Example usage: [persistent_uniform_sampling.py](/https://github.com/Libensemble/libensemble/blob/develop/libensemble/gen_funcs/persistent_uniform_sampling.py)  
+This class can be used for persistent sim and gen functions to communicate with the manager. It includes the functions `send()`, `recv()`, and `send_recv()`, replacing the old functions _send_mgr_worker_msg_, _get_mgr_worker_msg_ and _sendrecv_mgr_worker_msg_. Example usage: [persistent_uniform_sampling.py](https://github.com/Libensemble/libensemble/blob/develop/libensemble/gen_funcs/persistent_uniform_sampling.py)  
 
 
 ### The allocation function will be called until `sim_max` evaluations have `returned`.
