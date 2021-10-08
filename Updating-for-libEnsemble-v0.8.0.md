@@ -8,9 +8,9 @@ Version 0.8.0 sees a major enhancement of resource management in order to suppor
 
 ### Resources to be separated from Executor.
 
-Resource management happens independently of the Executor and thus will be configured by `libE_specs` options instead of Executor arguments. Also, a few option names have changed (see below). The executor will still have access to resource information, but the user can also access resource information independently.
+Resource management happens independently of the libEnsemble _Executor_ and thus will be configured by `libE_specs` options instead of executor arguments. Also, a few option names have changed (see below). The executor will still have access to resource information, but the user can also access resource information independently.
 
-The _MPIExecutor_ constructor arguments that will become _libE_specs_ options are: `central_mode`, `zero_resource_workers`, `auto_resources`, and `allow_oversubscribe`. Also the `custom_info` dictionary argument to MPIExecutor will be split. The sub-options `mpi_runner`,`runner_name` and `subgroup_launch` will stay put. The other options that specify resource information will move to the _libE_specs_ option `resource_info`
+The _MPIExecutor_ constructor arguments that become _libE_specs_ options are: `central_mode`, `zero_resource_workers`, `auto_resources`, and `allow_oversubscribe`. Also the `custom_info` dictionary argument to the _MPIExecutor_ will be split. The sub-options `mpi_runner`,`runner_name` and `subgroup_launch` will stay put. The other options that specify resource information will move to the _libE_specs_ option `resource_info`
 
 The name changes are as follows::
 
