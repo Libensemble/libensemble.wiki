@@ -35,7 +35,6 @@ For generators, the `'in'` field may be empty or only used if passing previous p
 
 Both of these simply tell the allocation function what to pass, so it would be possible to still have defaults in the allocation function. However, the example functions have removed defaults, to help transparency to the user.
 
-Ref: [#626](https://github.com/Libensemble/libensemble/issues/626)
 
 ### User function support modules to use a class.
 
@@ -75,8 +74,6 @@ so a final status can be sent to the manager. Set `'final_fields'` in _libE_spec
 
 ### Minor API changes
 
-Ref: [#529](https://github.com/Libensemble/libensemble/issues/529)
-
 Function: 
 - `Executor.register_calc()` -> `Executor.register_app()`
 
@@ -87,16 +84,8 @@ executor.submit() Arguments:
 - libE_specs option `use_persis_return` is replaced by two options: `use_persis_return_sim` and `use_persis_return_gen` 
   As you may want to use only the return from a sim or a gen.
 
-Also plan to deprecate and remove:
-- `sim` and `gen` options to executor set up. Use `app_name` instead.
-
 Imports:
 
 - `liBE_logger` to become `logger`. E.g.
    libensemble import logger
-
-
-## Not to be implemented in v0.8
-
-
 
