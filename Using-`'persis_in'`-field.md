@@ -1,7 +1,7 @@
 Former defaults for returning values to gen in example persistent allocation functions
 are shown below.
 
-These fields, or may be a sub-set of them should now be specified in:
+These fields, or a subset of them, should now be specified in:
 
     gen_specs['persis_in']
 
