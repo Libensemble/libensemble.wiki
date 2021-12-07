@@ -31,7 +31,7 @@ in some of the persistent allocation functions.
 
 For example, the allocation function _start_only_persistent_, previously used `sim_specs['in'] + [n[0] for n in sim_specs['out']] + [('sim_id')]`. See [other examples here](https://github.com/Libensemble/libensemble/wiki/Using-%60'persis_in'%60-field). 
 
-For generators, the `'in'` field may be empty or only used if passing previous points (from an H0) that you want to give when starting up a persistent generator. In some cases you might be able to give different (perhaps fewer) fields in `persis_in'`, you may not need to give `x` for example, as the persistent generator already has it.
+For generators, the `'in'` field may be empty or only used if passing previous points (from an H0) that you want to give when starting up a persistent generator. In some cases you might be able to give different (perhaps fewer) fields in `'persis_in'`, you may not need to give `x` for example, as the persistent generator already has it.
 
 Both of these simply tell the allocation function what to pass, so it would be possible to still have defaults in the allocation function. However, the example functions have removed defaults, to help transparency to the user.
 
