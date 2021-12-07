@@ -1,5 +1,6 @@
-Former defaults (prior to libEnsemble v0.8.0) for returning values to gen in example persistent allocation functions
-are shown below.
+Former defaults (prior to libEnsemble v0.8.0) for returning values to gen in example
+persistent allocation functions are shown below. These defaults have been removed
+in v0.8.0 for improved transparency.
 
 These fields, or a subset of them, should now be specified in:
 
