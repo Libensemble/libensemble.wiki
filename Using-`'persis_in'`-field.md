@@ -1,11 +1,11 @@
-Former defaults for returning values to gen in example persistent allocation functions
+Former defaults (prior to v0.8.0) for returning values to gen in example persistent allocation functions
 are shown below.
 
 These fields, or a subset of them, should now be specified in:
 
     gen_specs['persis_in']
 
-The example calling scripts show usage of 'persis_in'.
+The example calling scripts show usage of 'persis_in' in v0.8.0 an onwards.
 
 ----------------------------------------------------------------------------------------
 
