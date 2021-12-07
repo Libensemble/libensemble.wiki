@@ -4,7 +4,11 @@ removed in v0.8.0 for improved transparency.
 
 These fields, or a subset of them, should now be specified in:
 
+```python
+
     gen_specs['persis_in']
+
+```
 
 The example calling scripts show usage of `'persis_in'` in v0.8.0 onward.
 
@@ -14,6 +18,7 @@ The example calling scripts show usage of `'persis_in'` in v0.8.0 onward.
 
 Alloc func: persistent_aposmm_alloc:
 
+```python
         persis_info['fields_to_give_back'] = ['f'] + [n[0] for n in gen_specs['out']]
 
         if 'grad' in [n[0] for n in sim_specs['out']]:
@@ -21,6 +26,7 @@ Alloc func: persistent_aposmm_alloc:
 
         if 'fvec' in [n[0] for n in sim_specs['out']]:
             persis_info['fields_to_give_back'] += ['fvec']
+```
 
 Example calling scripts:
 * [test_persistent_aposmm_nlopt.py](https://github.com/Libensemble/libensemble/blob/main/libensemble/tests/regression_tests/test_persistent_aposmm_nlopt.py)
@@ -32,7 +38,10 @@ Example calling scripts:
 
 Alloc func: finite_diff_alloc:
 
+
+```python
     list(set(gen_specs['in'] + sim_specs['in'] + [n[0] for n in sim_specs['out']] + [('sim_id')]))
+```
 
 Example calling scripts:
 * [test_persistent_fd_param_finder.py](https://github.com/Libensemble/libensemble/blob/main/libensemble/tests/regression_tests/test_persistent_fd_param_finder.py)
@@ -43,7 +52,10 @@ Example calling scripts:
 
 Alloc func: only_persistent_gens:
 
+
+```python
     sim_specs['in'] + [n[0] for n in sim_specs['out']] + [('sim_id')]
+```
 
 Example calling scripts:
 * [test_persistent_sim_uniform_sampling.py](https://github.com/Libensemble/libensemble/blob/main/libensemble/tests/regression_tests/test_persistent_sim_uniform_sampling.py)
@@ -55,7 +67,9 @@ Example calling scripts:
 
 Alloc func: start_persistent_local_opt_gens:
 
+```python
     sim_specs['in'] + [n[0] for n in sim_specs['out']]
+```
 
 Example calling scripts:
 * [test_uniform_sampling_then_persistent_localopt_runs.py](https://github.com/Libensemble/libensemble/blob/main/libensemble/tests/regression_tests/test_uniform_sampling_then_persistent_localopt_runs.py)
