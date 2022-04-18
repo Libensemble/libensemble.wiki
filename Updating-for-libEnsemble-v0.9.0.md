@@ -13,11 +13,11 @@
 * Many changes in default libEnsemble field names to align with sim/gen wording.
 
 The following crosswalk can help any users with gens/sims/allocs using these fields in `H`
-- `last_gen_time`/`gen_time`  -> `gen_end_time`
-- `given` -> `sim_start`
-- `given_time` -> `sim_start_time`
-- `returned` -> `sim_end`
-- `returned_time` -> `sim_end_time`
+- `last_gen_time`/`gen_time`  -> `gen_ended_time`
+- `given` -> `sim_started`
+- `given_time` -> `sim_started_time`
+- `returned` -> `sim_ended`
+- `returned_time` -> `sim_ended_time`
 - `given_back` -> `gen_informed`
 - `gen_back_time` -> `gen_informed_time`
 
