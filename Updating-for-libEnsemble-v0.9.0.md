@@ -22,6 +22,20 @@ The following crosswalk can help any users with gens/sims/allocs using these fie
 
 Also, we have added `gen_start_time` as this would be needed (for example) to cancel long-running gens. (It is available in libE_info.)
 
+
+## Moved example functions
+
+The following examples have been moved to the new community examples repository. If
+importing from libEnsemble repository, you will need to point to the new location.
+
+* ddmd: Molecular-Dynamics / Machine-Learning adaptive simulation loop based on DeepDriveMD.
+* vtmop: A robust, portable solver and a flexible framework for solving MOPs.
+* deap/nsga2:  DEAP evolutionary algorithms.
+
+Find these at:
+https://github.com/Libensemble/libe-community-examples
+
+
 ## API additions
 
 * funcX
