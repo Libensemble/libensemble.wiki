@@ -27,9 +27,6 @@ Also, we have added `gen_start_time` as this would be needed (for example) to ca
 * funcX
 * BalsamExecutor
 * resources.worker_resources.match_slots
-* Executor support for concurrent.futures (cancel(), cancelled(), done(), running(), result(), exception() and context manager)
-
-Todo:
-* PBS support
-
+* libE_specs['mp_start_method']
+* PersistentSupport recv and send_recv have blocking argument (default is True)
 
