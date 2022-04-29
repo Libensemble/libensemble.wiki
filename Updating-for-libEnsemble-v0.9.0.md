@@ -40,6 +40,6 @@ https://github.com/Libensemble/libe-community-examples
 
 * funcX
 * BalsamExecutor
-* resources.worker_resources.match_slots
+* Added match_slots scheduler option.
 * PersistentSupport recv and send_recv have blocking argument (default is True)
 
