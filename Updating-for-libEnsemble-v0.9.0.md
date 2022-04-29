@@ -38,8 +38,12 @@ https://github.com/Libensemble/libe-community-examples
 
 ## API additions
 
-* funcX
-* BalsamExecutor
+* funcX - launch remote user functions.
+* BalsamExecutor - submit remote user applications.
 * Added match_slots scheduler option.
-* PersistentSupport recv and send_recv have blocking argument (default is True)
+* PersistentSupport recv and have blocking argument (default is True)
+* Added partial support for concurrent/futures interface.
+    (cancel(), cancelled(), done(), running(), result(), exception() and context manager)
+
+
 
